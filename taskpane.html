@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel AI Assistant</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">AI</span>
+    <div>
+      <h1 data-ar="مساعد الإكسيل الذكي" data-en="Excel AI Assistant">مساعد الإكسيل الذكي</h1>
+      <p data-ar="اكتب بالعربي أو الإنجليزي، وهو ينفذ جوه الإكسيل"
+         data-en="Write in Arabic or English — it works inside Excel">اكتب بالعربي أو الإنجليزي، وهو ينفذ جوه الإكسيل</p>
+    </div>
+  </div>
+  <button id="langToggle" type="button" title="العربي / English">EN</button>
+</header>
+<main>
+  <label for="instruction" data-ar="طلبك" data-en="Your instruction">طلبك</label>
+  <textarea id="instruction" rows="3" placeholder="اكتب طلبك… مثال: اجمالي المبيعات لكل فرع"></textarea>
+  <div class="actions">
+    <button id="run" type="button" class="primary" data-ar="نفّذ" data-en="Run">نفّذ</button>
+    <button id="undo" type="button" data-ar="تراجع" data-en="Undo">تراجع</button>
+    <span id="status" aria-live="polite"></span>
+  </div>
+  <div class="chips">
+    <button class="chip" type="button" data-cmd="اجمالي المبيعات لكل فرع">اجمالي المبيعات لكل فرع</button>
+    <button class="chip" type="button" data-cmd="متوسط المبيعات">متوسط المبيعات</button>
+    <button class="chip" type="button" data-cmd="ضيف عمود ضريبة 14%">ضيف عمود ضريبة 14%</button>
+    <button class="chip" type="button" data-cmd="رتب حسب المبيعات">رتب حسب المبيعات</button>
+    <button class="chip" type="button" data-cmd="شيل المكرر">شيل المكرر</button>
+    <button class="chip" type="button" data-cmd="رسم بياني للمبيعات لكل فرع">رسم بياني للمبيعات لكل فرع</button>
+    <button class="chip" type="button" data-cmd="total sales by branch">total sales by branch</button>
+    <button class="chip" type="button" data-cmd="add a 14% tax column">add a 14% tax column</button>
+  </div>
+  <p class="hint" data-ar="بيشتغل على الشيت المفتوح (أول صف عناوين). النتائج بمعادلات إكسيل حقيقية، وبياناتك ما بتخرجش من الإكسيل."
+     data-en="Works on the active sheet (headers in row 1). Results use real Excel formulas, and your data never leaves Excel.">بيشتغل على الشيت المفتوح (أول صف عناوين). النتائج بمعادلات إكسيل حقيقية، وبياناتك ما بتخرجش من الإكسيل.</p>
+  <div id="log" aria-live="polite"></div>
+</main>
+<script src="commands.js"></script>
+<script src="taskpane.js"></script>
+</body>
+</html>
